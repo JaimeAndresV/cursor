@@ -8,652 +8,105 @@
   <link rel="canonical" href="https://vantageyachtfinance.com/">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@500;700&display=swap" rel="stylesheet">
+  <script>
+    window.tailwind = window.tailwind || {};
+    window.tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: {
+              950: "#050f1f",
+              900: "#0a1b34",
+              850: "#102844",
+              800: "#123459",
+              700: "#1e4f7a"
+            },
+            gold: {
+              500: "#c9a65d",
+              300: "#e8d3a8"
+            }
+          },
+          fontFamily: {
+            sans: ["Inter", "Arial", "sans-serif"],
+            serif: ["Playfair Display", "Georgia", "serif"]
+          },
+          boxShadow: {
+            soft: "0 12px 34px rgba(7, 22, 46, 0.14)",
+            strong: "0 20px 42px rgba(2, 12, 27, 0.34)"
+          }
+        }
+      }
+    };
+  </script>
+  <script src="https://cdn.tailwindcss.com"></script>
   <style>
-    :root {
-      --navy-950: #050f1f;
-      --navy-900: #0a1b34;
-      --navy-850: #102844;
-      --navy-800: #123459;
-      --navy-700: #1e4f7a;
-      --gold-500: #c9a65d;
-      --gold-300: #e8d3a8;
-      --white: #ffffff;
-      --ink-900: #102036;
-      --ink-700: #324863;
-      --slate-100: #eef2f8;
-      --slate-50: #f7f9fd;
-      --radius-md: 12px;
-      --radius-lg: 18px;
-      --shadow-soft: 0 10px 30px rgba(8, 25, 51, 0.12);
-      --shadow-strong: 0 18px 42px rgba(3, 11, 23, 0.28);
-      --container: min(1160px, 92vw);
-    }
-
-    * {
-      box-sizing: border-box;
-    }
-
     html {
       scroll-behavior: smooth;
     }
 
-    body {
-      margin: 0;
-      font-family: "Inter", Arial, sans-serif;
-      color: var(--ink-900);
-      background: var(--white);
-      line-height: 1.7;
-    }
-
-    a {
-      color: inherit;
-      text-decoration: none;
-    }
-
-    img {
-      max-width: 100%;
-      display: block;
-    }
-
-    .skip-link {
-      position: absolute;
-      top: -100%;
-      left: 0;
-      z-index: 1000;
-      background: var(--navy-900);
-      color: var(--white);
-      padding: 0.75rem 1rem;
-      border-radius: 0 0 var(--radius-md) 0;
-    }
-
-    .skip-link:focus {
-      top: 0;
-    }
-
-    .site-header {
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      background: rgba(5, 15, 31, 0.95);
-      backdrop-filter: blur(8px);
-      border-bottom: 1px solid rgba(201, 166, 93, 0.24);
-    }
-
-    .header-inner {
-      width: var(--container);
-      margin: 0 auto;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.9rem;
-      padding: 0.9rem 0;
-    }
-
-    .brand-wrap {
-      min-width: 220px;
-    }
-
-    .brand-name {
-      margin: 0;
-      font-size: clamp(1.1rem, 2.6vw, 1.4rem);
-      line-height: 1.2;
-      font-family: "Playfair Display", Georgia, serif;
-      color: var(--white);
-      letter-spacing: 0.02em;
-    }
-
-    .brand-sub {
-      margin: 0.15rem 0 0;
-      font-size: 0.8rem;
-      color: var(--gold-300);
-      letter-spacing: 0.02em;
-      text-transform: uppercase;
-    }
-
-    .nav-wrap {
-      display: flex;
-      align-items: center;
-      gap: 1rem;
-      flex: 1;
-      justify-content: flex-end;
-      min-width: 280px;
-    }
-
-    .main-nav {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: flex-end;
-      gap: 0.85rem;
-      font-size: 0.86rem;
-      font-weight: 600;
-      color: rgba(255, 255, 255, 0.9);
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-    }
-
-    .main-nav a:hover,
-    .main-nav a:focus-visible {
-      color: var(--gold-300);
-    }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 0.45rem;
-      border-radius: 999px;
-      font-weight: 700;
-      transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
-      text-align: center;
-      cursor: pointer;
-      border: 0;
-      white-space: nowrap;
-    }
-
-    .btn:hover,
-    .btn:focus-visible {
-      transform: translateY(-1px);
-    }
-
-    .btn-apply {
-      background: linear-gradient(135deg, #d6ba7c, #ba9654);
-      color: #241705;
-      box-shadow: 0 10px 22px rgba(0, 0, 0, 0.24);
-      padding: 0.66rem 1.2rem;
-      font-size: 0.83rem;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-    }
-
-    .hero {
-      background:
-        linear-gradient(120deg, rgba(6, 18, 37, 0.92) 15%, rgba(9, 29, 56, 0.82) 55%, rgba(14, 39, 71, 0.78) 100%),
-        url("https://images.unsplash.com/photo-1569263979104-865ab7cd8d13?auto=format&fit=crop&w=1800&q=80") center/cover no-repeat;
-      color: var(--white);
-      padding: 4.8rem 0 3.5rem;
-    }
-
-    .hero-inner {
-      width: var(--container);
-      margin: 0 auto;
-    }
-
-    .eyebrow {
-      margin: 0;
-      color: var(--gold-300);
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      font-weight: 600;
-      font-size: 0.8rem;
-    }
-
-    h1, h2, h3 {
-      font-family: "Playfair Display", Georgia, serif;
-      line-height: 1.23;
-      margin-top: 0;
-      color: inherit;
-    }
-
-    h1 {
-      font-size: clamp(2rem, 6vw, 3.5rem);
-      margin: 0.7rem 0 0.9rem;
-      max-width: 14ch;
-    }
-
-    .hero p {
-      max-width: 58ch;
-      margin: 0.8rem 0 0;
-      color: rgba(255, 255, 255, 0.95);
-      font-size: clamp(1rem, 2.5vw, 1.16rem);
-    }
-
-    .hero-actions {
-      margin-top: 1.7rem;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.85rem;
-    }
-
-    .btn-primary {
-      background: linear-gradient(135deg, #d8bf85, #b8904e);
-      color: #261806;
-      padding: 0.9rem 1.25rem;
-      box-shadow: var(--shadow-strong);
-      font-size: 0.92rem;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-    }
-
-    .btn-secondary {
-      border: 1px solid rgba(255, 255, 255, 0.65);
-      color: var(--white);
-      padding: 0.9rem 1.25rem;
-      font-size: 0.92rem;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      background: rgba(255, 255, 255, 0.08);
-    }
-
-    .trust-line {
-      margin-top: 1.3rem;
-      color: rgba(232, 211, 168, 0.95);
-      font-weight: 600;
-      font-size: 0.88rem;
-      letter-spacing: 0.02em;
-    }
-
-    .section {
-      padding: 3.6rem 0;
-    }
-
-    .section-sm {
-      padding: 2.9rem 0;
-    }
-
-    .container {
-      width: var(--container);
-      margin: 0 auto;
-    }
-
-    .section-title {
-      font-size: clamp(1.7rem, 4.2vw, 2.3rem);
-      margin-bottom: 0.8rem;
-      color: var(--navy-900);
-    }
-
-    .section-subtitle {
-      color: var(--ink-700);
-      max-width: 75ch;
-      margin-top: 0;
-    }
-
-    .calculator-wrap {
-      margin-top: -2rem;
-      position: relative;
-      z-index: 2;
-    }
-
-    .calculator-card {
-      background: linear-gradient(155deg, #ffffff 8%, #f2f6fc 100%);
-      border: 1px solid #d9e2f1;
-      border-radius: var(--radius-lg);
-      box-shadow: var(--shadow-soft);
-      padding: 1.4rem;
-    }
-
-    .calc-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 0.9rem;
-    }
-
-    .field {
-      display: flex;
-      flex-direction: column;
-      gap: 0.45rem;
-    }
-
-    .field label {
-      font-size: 0.86rem;
-      font-weight: 600;
-      color: var(--ink-900);
-    }
-
-    .field input,
-    .field select {
-      width: 100%;
-      border: 1px solid #bbcadf;
-      border-radius: 10px;
-      padding: 0.78rem 0.88rem;
-      font-family: inherit;
-      font-size: 1rem;
-      color: var(--ink-900);
-      background: var(--white);
-    }
-
-    .field input:focus,
-    .field select:focus {
-      outline: 2px solid rgba(30, 79, 122, 0.26);
-      border-color: var(--navy-700);
-    }
-
-    .calc-result {
-      margin-top: 1.1rem;
-      padding: 1rem;
-      border-radius: 12px;
-      background: var(--navy-900);
-      color: var(--white);
-      border: 1px solid rgba(201, 166, 93, 0.35);
-      display: flex;
-      flex-direction: column;
-      gap: 0.2rem;
-    }
-
-    .calc-label {
-      font-size: 0.82rem;
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
-      color: rgba(232, 211, 168, 0.95);
-      font-weight: 700;
-    }
-
-    #monthly-payment {
-      margin: 0;
-      font-size: clamp(1.6rem, 4.6vw, 2.2rem);
-      letter-spacing: 0.01em;
-      font-weight: 700;
-    }
-
-    .calc-note {
-      margin: 0.3rem 0 0;
-      font-size: 0.85rem;
-      color: #d5deed;
-    }
-
-    .center-cta {
-      margin-top: 1.2rem;
-      display: flex;
-      justify-content: flex-start;
-    }
-
-    .btn-dark {
-      background: var(--navy-850);
-      color: var(--white);
-      padding: 0.88rem 1.18rem;
-      font-size: 0.87rem;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      box-shadow: 0 8px 16px rgba(16, 40, 68, 0.25);
-    }
-
-    .authority {
-      background: var(--slate-50);
-    }
-
-    .feature-grid,
-    .type-grid,
-    .option-grid,
-    .rates-grid,
-    .market-grid,
-    .process-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 1rem;
-      margin-top: 1.2rem;
-    }
-
-    .card {
-      background: var(--white);
-      border: 1px solid #dce6f3;
-      border-radius: var(--radius-md);
-      padding: 1.05rem;
-      box-shadow: 0 8px 24px rgba(16, 32, 54, 0.07);
-    }
-
-    .card h3 {
-      margin-bottom: 0.45rem;
-      color: var(--navy-900);
-      font-size: 1.2rem;
-    }
-
-    .card p {
-      margin: 0;
-      color: var(--ink-700);
-      font-size: 0.98rem;
-    }
-
-    .types,
-    .loan-options,
-    .markets,
-    .faq {
-      background: var(--white);
-    }
-
-    .rates {
-      background: linear-gradient(180deg, #f8fbff 0%, #eef3fb 100%);
-    }
-
-    .loan-options .card,
-    .markets .card,
-    .rates .card {
-      border-color: #cfdcf0;
-    }
-
-    .process {
-      background: var(--navy-900);
-      color: var(--white);
-    }
-
-    .process .section-title,
-    .process .section-subtitle {
-      color: var(--white);
-    }
-
-    .step {
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(201, 166, 93, 0.3);
-      border-radius: var(--radius-md);
-      padding: 1rem;
-    }
-
-    .step-number {
-      margin: 0 0 0.38rem;
-      color: var(--gold-300);
-      font-weight: 700;
-      font-size: 0.85rem;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-    }
-
-    .step h3 {
-      margin-bottom: 0.45rem;
-      color: var(--white);
-    }
-
-    .step p {
-      margin: 0;
-      color: rgba(235, 241, 250, 0.95);
-    }
-
-    .faq details {
-      border: 1px solid #d6e2f3;
-      border-radius: 10px;
-      padding: 0.9rem 1rem;
-      background: #fbfdff;
-    }
-
-    .faq details + details {
-      margin-top: 0.7rem;
-    }
-
-    .faq summary {
-      cursor: pointer;
-      list-style: none;
-      font-weight: 700;
-      color: var(--navy-900);
-      padding-right: 1.5rem;
-      position: relative;
-      font-size: 1rem;
-    }
-
-    .faq summary::-webkit-details-marker {
+    summary::-webkit-details-marker {
       display: none;
-    }
-
-    .faq summary::after {
-      content: "+";
-      position: absolute;
-      right: 0;
-      top: 0;
-      color: var(--navy-700);
-      font-size: 1.2rem;
-      line-height: 1;
-    }
-
-    .faq details[open] summary::after {
-      content: "-";
-    }
-
-    .faq p {
-      margin: 0.65rem 0 0;
-      color: var(--ink-700);
-      font-size: 0.97rem;
-    }
-
-    .final-cta {
-      background: linear-gradient(145deg, #061326, #0d2848);
-      color: var(--white);
-      text-align: center;
-      padding: 3.2rem 0;
-      border-top: 1px solid rgba(201, 166, 93, 0.24);
-      border-bottom: 1px solid rgba(201, 166, 93, 0.24);
-    }
-
-    .final-cta h2 {
-      margin-bottom: 0.5rem;
-      font-size: clamp(1.8rem, 5vw, 2.6rem);
-      color: var(--white);
-    }
-
-    .final-cta p {
-      margin: 0 auto 1.3rem;
-      max-width: 62ch;
-      color: #d6e0ee;
-    }
-
-    .site-footer {
-      background: #040c18;
-      color: #d2dded;
-      padding: 1.8rem 0 2rem;
-      font-size: 0.9rem;
-    }
-
-    .footer-brand {
-      margin: 0;
-      font-weight: 700;
-      color: var(--white);
-    }
-
-    .footer-sub {
-      margin: 0.35rem 0 0.7rem;
-      color: var(--gold-300);
-    }
-
-    .disclaimer {
-      margin: 0.3rem 0 0;
-      color: #c0cfdf;
-      font-size: 0.84rem;
-      max-width: 90ch;
-    }
-
-    @media (min-width: 640px) {
-      .calc-grid {
-        grid-template-columns: 1fr 1fr;
-      }
-
-      .feature-grid,
-      .type-grid,
-      .option-grid,
-      .rates-grid,
-      .market-grid,
-      .process-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-
-      .calculator-card {
-        padding: 1.6rem;
-      }
-    }
-
-    @media (min-width: 960px) {
-      .hero {
-        padding: 6.5rem 0 4.8rem;
-      }
-
-      .section {
-        padding: 4.5rem 0;
-      }
-
-      .section-sm {
-        padding: 3.5rem 0;
-      }
-
-      .feature-grid {
-        grid-template-columns: repeat(5, minmax(0, 1fr));
-      }
-
-      .type-grid,
-      .option-grid,
-      .rates-grid,
-      .process-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-
-      .market-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-
-      .calculator-wrap {
-        margin-top: -2.8rem;
-      }
     }
   </style>
 </head>
-<body>
-  <a href="#main-content" class="skip-link">Skip to content</a>
+<body class="bg-white font-sans text-slate-900 antialiased">
+  <a href="#main-content" class="sr-only focus:not-sr-only focus:absolute focus:left-3 focus:top-3 focus:z-[100] focus:rounded-md focus:bg-navy-900 focus:px-4 focus:py-2 focus:text-white">Skip to content</a>
 
-  <header class="site-header">
-    <div class="header-inner">
-      <div class="brand-wrap">
-        <p class="brand-name">Vantage Yacht Finance</p>
-        <p class="brand-sub">Powered by Vantage Recreational Finance</p>
+  <header class="sticky top-0 z-50 border-b border-gold-500/30 bg-navy-950/95 backdrop-blur">
+    <div class="mx-auto max-w-7xl px-4 py-3 sm:px-6 lg:px-8">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div class="min-w-[220px]">
+          <p class="font-serif text-xl text-white sm:text-2xl">Vantage Yacht Finance</p>
+          <p class="mt-1 text-[11px] font-semibold uppercase tracking-[0.12em] text-gold-300 sm:text-xs">Powered by Vantage Recreational Finance</p>
+        </div>
+        <a href="https://vantagerecreationalfinance.com/Apply" class="inline-flex items-center justify-center rounded-full bg-gradient-to-r from-gold-300 to-gold-500 px-5 py-2 text-[11px] font-bold uppercase tracking-[0.12em] text-[#2b1c08] shadow-strong transition hover:-translate-y-0.5">Apply Now</a>
       </div>
-      <div class="nav-wrap">
-        <nav class="main-nav" aria-label="Main navigation">
-          <a href="#yacht-financing">Yacht Financing</a>
-          <a href="#loan-options">Loan Options</a>
-          <a href="#process">Process</a>
-          <a href="#faq">FAQ</a>
-          <a href="https://vantagerecreationalfinance.com/Apply">Apply</a>
-        </nav>
-        <a class="btn btn-apply" href="https://vantagerecreationalfinance.com/Apply">Apply Now</a>
-      </div>
+      <nav aria-label="Main navigation" class="mt-3 overflow-x-auto whitespace-nowrap pb-1 text-xs font-semibold uppercase tracking-[0.1em] text-white/85 [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden">
+        <div class="inline-flex min-w-full items-center gap-5 md:justify-end">
+          <a href="#yacht-financing" class="transition hover:text-gold-300 focus-visible:text-gold-300">Yacht Financing</a>
+          <a href="#loan-options" class="transition hover:text-gold-300 focus-visible:text-gold-300">Loan Options</a>
+          <a href="#process" class="transition hover:text-gold-300 focus-visible:text-gold-300">Process</a>
+          <a href="#faq" class="transition hover:text-gold-300 focus-visible:text-gold-300">FAQ</a>
+          <a href="https://vantagerecreationalfinance.com/Apply" class="transition hover:text-gold-300 focus-visible:text-gold-300">Apply</a>
+        </div>
+      </nav>
     </div>
   </header>
 
   <main id="main-content">
-    <section class="hero" id="yacht-financing">
-      <div class="hero-inner">
-        <p class="eyebrow">Marine finance specialization for $150,000 to $5M+ purchases</p>
-        <h1>Structured Yacht Financing Made Simple</h1>
-        <p>Access competitive yacht loan programs through Vantage Recreational Finance's nationwide marine lender network. Vantage Yacht Finance serves buyers and business owners who need precision, speed, and structure in every financing conversation.</p>
-        <div class="hero-actions">
-          <a class="btn btn-primary" href="https://vantagerecreationalfinance.com/Apply">Start Your Yacht Financing Application</a>
-          <a class="btn btn-secondary" href="#calculator">Calculate Your Yacht Payment</a>
+    <section id="yacht-financing" class="relative isolate overflow-hidden bg-navy-950 text-white">
+      <img src="https://images.unsplash.com/photo-1569263979104-865ab7cd8d13?auto=format&fit=crop&w=1800&q=80" alt="Luxury yacht at sea" class="absolute inset-0 h-full w-full object-cover">
+      <div class="absolute inset-0 bg-gradient-to-r from-[#051228]/95 via-[#0a2343]/85 to-[#11345a]/80"></div>
+      <div class="relative mx-auto max-w-7xl px-4 py-20 sm:px-6 md:py-24 lg:px-8 lg:py-32">
+        <p class="text-xs font-semibold uppercase tracking-[0.16em] text-gold-300">Marine finance specialization for $150,000 to $5M+ purchases</p>
+        <h1 class="mt-4 max-w-[14ch] font-serif text-4xl leading-tight sm:text-5xl lg:text-6xl">Structured Yacht Financing Made Simple</h1>
+        <p class="mt-5 max-w-3xl text-base text-slate-100 sm:text-lg">Access competitive yacht loan programs through Vantage Recreational Finance's nationwide marine lender network. Vantage Yacht Finance serves buyers and business owners who need precision, speed, and structure in every financing conversation.</p>
+        <div class="mt-7 flex flex-wrap gap-3">
+          <a href="https://vantagerecreationalfinance.com/Apply" class="inline-flex items-center justify-center rounded-full bg-gradient-to-r from-gold-300 to-gold-500 px-6 py-3 text-xs font-bold uppercase tracking-[0.12em] text-[#2f220f] shadow-strong transition hover:-translate-y-0.5">Start Your Yacht Financing Application</a>
+          <a href="#calculator" class="inline-flex items-center justify-center rounded-full border border-white/70 bg-white/10 px-6 py-3 text-xs font-bold uppercase tracking-[0.12em] text-white transition hover:-translate-y-0.5 hover:bg-white/20">Calculate Your Yacht Payment</a>
         </div>
-        <p class="trust-line">Nationwide Marine Lending &bull; Flexible Terms &bull; Competitive Programs</p>
+        <p class="mt-5 text-sm font-semibold text-gold-300/95">Nationwide Marine Lending &bull; Flexible Terms &bull; Competitive Programs</p>
       </div>
     </section>
 
-    <section class="section-sm calculator-wrap" id="calculator">
-      <div class="container">
-        <div class="calculator-card">
-          <h2 class="section-title">Yacht Financing Calculator</h2>
-          <p class="section-subtitle">Estimate a potential monthly payment using standard amortization. This planning tool supports early budgeting before you move to formal underwriting through Vantage Recreational Finance's marine lender network.</p>
-          <div class="calc-grid">
-            <div class="field">
-              <label for="purchase-price">Yacht Purchase Price</label>
-              <input id="purchase-price" type="text" inputmode="decimal" value="850,000" aria-describedby="calculator-description">
+    <section id="calculator" class="relative -mt-8 px-4 pb-10 sm:px-6 md:-mt-12 lg:px-8">
+      <div class="mx-auto max-w-7xl">
+        <div class="rounded-3xl border border-slate-200 bg-gradient-to-br from-white to-slate-50 p-5 shadow-soft sm:p-8">
+          <h2 class="font-serif text-3xl leading-tight text-navy-900 sm:text-4xl">Yacht Financing Calculator</h2>
+          <p class="mt-3 max-w-4xl text-sm text-slate-600 sm:text-base">Estimate a potential monthly payment using standard amortization. This planning tool supports early budgeting before you move to formal underwriting through Vantage Recreational Finance's marine lender network.</p>
+          <div class="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <div>
+              <label for="purchase-price" class="mb-2 block text-sm font-semibold text-slate-800">Yacht Purchase Price</label>
+              <input id="purchase-price" type="text" inputmode="decimal" value="850,000" aria-describedby="calculator-description" class="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-base text-slate-900 outline-none transition focus:border-navy-700 focus:ring-2 focus:ring-navy-700/20">
             </div>
-            <div class="field">
-              <label for="down-payment">Down Payment</label>
-              <input id="down-payment" type="text" inputmode="decimal" value="170,000">
+            <div>
+              <label for="down-payment" class="mb-2 block text-sm font-semibold text-slate-800">Down Payment</label>
+              <input id="down-payment" type="text" inputmode="decimal" value="170,000" class="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-base text-slate-900 outline-none transition focus:border-navy-700 focus:ring-2 focus:ring-navy-700/20">
             </div>
-            <div class="field">
-              <label for="loan-term">Loan Term (years)</label>
-              <select id="loan-term">
+            <div>
+              <label for="loan-term" class="mb-2 block text-sm font-semibold text-slate-800">Loan Term (years)</label>
+              <select id="loan-term" class="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-base text-slate-900 outline-none transition focus:border-navy-700 focus:ring-2 focus:ring-navy-700/20">
                 <option value="10">10 years</option>
                 <option value="12">12 years</option>
                 <option value="15" selected>15 years</option>
@@ -662,272 +115,321 @@
                 <option value="30">30 years</option>
               </select>
             </div>
-            <div class="field">
-              <label for="interest-rate">Estimated Interest Rate (%)</label>
-              <input id="interest-rate" type="number" min="0" step="0.01" value="7.25" placeholder="7.25">
+            <div>
+              <label for="interest-rate" class="mb-2 block text-sm font-semibold text-slate-800">Estimated Interest Rate (%)</label>
+              <input id="interest-rate" type="number" min="0" step="0.01" value="7.25" placeholder="7.25" class="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-base text-slate-900 outline-none transition focus:border-navy-700 focus:ring-2 focus:ring-navy-700/20">
             </div>
           </div>
-          <div class="calc-result" id="calculator-description">
-            <span class="calc-label">Estimated Monthly Payment</span>
-            <p id="monthly-payment">$0</p>
-            <p class="calc-note">Estimate only. Final yacht loan rates and payment structure depend on credit profile, down payment, vessel age, documentation, and lender guidelines.</p>
+          <div id="calculator-description" class="mt-5 rounded-2xl border border-gold-500/35 bg-navy-900 p-5 text-white">
+            <span class="text-xs font-bold uppercase tracking-[0.12em] text-gold-300">Estimated Monthly Payment</span>
+            <p id="monthly-payment" class="mt-2 text-3xl font-bold sm:text-4xl">$0</p>
+            <p class="mt-2 text-sm text-slate-300">Estimate only. Final yacht loan rates and payment structure depend on credit profile, down payment, vessel age, documentation, and lender guidelines.</p>
           </div>
-          <div class="center-cta">
-            <a class="btn btn-dark" href="https://vantagerecreationalfinance.com/Apply">Continue to Full Application</a>
+          <div class="mt-5">
+            <a href="https://vantagerecreationalfinance.com/Apply" class="inline-flex items-center justify-center rounded-full bg-navy-850 px-6 py-3 text-xs font-bold uppercase tracking-[0.12em] text-white shadow-soft transition hover:-translate-y-0.5">Continue to Full Application</a>
           </div>
         </div>
       </div>
     </section>
 
-    <section class="section authority">
-      <div class="container">
-        <h2 class="section-title">A Specialized Division of Vantage Recreational Finance</h2>
-        <p class="section-subtitle">Vantage Yacht Finance is purpose-built for buyers who expect disciplined financial strategy, efficient execution, and market-informed guidance. As a dedicated marine financing specialist powered by Vantage Recreational Finance, the team works across a nationwide lender network to structure yacht financing programs that fit each purchase profile rather than forcing one lender's template onto every borrower.</p>
-        <p>That model matters in today's marine market. A yacht purchase can involve custom survey timelines, complex ownership structures, and varying lender views on vessel age or usage. Vantage Yacht Finance operates as a broker model - not a direct bank lender - so clients can be matched with financing programs aligned to cash flow, intended use, and long-term ownership goals. This is especially important for high-value transactions where flexibility around term length, down payment, and documentation can materially affect total financing cost.</p>
-        <div class="feature-grid">
-          <article class="card">
-            <h3>Nationwide Lender Access</h3>
-            <p>Loan options are sourced through an established marine network, creating more pathways for qualified borrowers in multiple U.S. regions.</p>
+    <section class="bg-slate-50 py-14 sm:py-16">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <h2 class="font-serif text-3xl leading-tight text-navy-900 sm:text-4xl">A Specialized Division of Vantage Recreational Finance</h2>
+        <p class="mt-4 max-w-5xl text-slate-600">Vantage Yacht Finance is purpose-built for buyers who expect disciplined financial strategy, efficient execution, and market-informed guidance. As a dedicated marine financing specialist powered by Vantage Recreational Finance, the team works across a nationwide lender network to structure yacht financing programs that fit each purchase profile rather than forcing one lender's template onto every borrower.</p>
+        <p class="mt-4 max-w-5xl text-slate-700">That model matters in today's marine market. A yacht purchase can involve custom survey timelines, complex ownership structures, and varying lender views on vessel age or usage. Vantage Yacht Finance operates as a broker model - not a direct bank lender - so clients can be matched with financing programs aligned to cash flow, intended use, and long-term ownership goals. This is especially important for high-value transactions where flexibility around term length, down payment, and documentation can materially affect total financing cost.</p>
+        <div class="mt-6 grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-5">
+          <article class="rounded-2xl border border-slate-200 bg-white p-5 shadow-soft">
+            <h3 class="font-serif text-2xl text-navy-900">Nationwide Lender Access</h3>
+            <p class="mt-2 text-sm text-slate-600">Loan options are sourced through an established marine network, creating more pathways for qualified borrowers in multiple U.S. regions.</p>
           </article>
-          <article class="card">
-            <h3>Marine Focus</h3>
-            <p>Marine lending specialists understand yacht collateral, survey workflows, and documentation standards beyond basic consumer lending.</p>
+          <article class="rounded-2xl border border-slate-200 bg-white p-5 shadow-soft">
+            <h3 class="font-serif text-2xl text-navy-900">Marine Focus</h3>
+            <p class="mt-2 text-sm text-slate-600">Marine lending specialists understand yacht collateral, survey workflows, and documentation standards beyond basic consumer lending.</p>
           </article>
-          <article class="card">
-            <h3>Structured Programs</h3>
-            <p>Programs are evaluated around rates, amortization, reserves, and ownership strategy so financing supports long-term asset management.</p>
+          <article class="rounded-2xl border border-slate-200 bg-white p-5 shadow-soft">
+            <h3 class="font-serif text-2xl text-navy-900">Structured Programs</h3>
+            <p class="mt-2 text-sm text-slate-600">Programs are evaluated around rates, amortization, reserves, and ownership strategy so financing supports long-term asset management.</p>
           </article>
-          <article class="card">
-            <h3>Efficient Approvals</h3>
-            <p>Clear communication and organized review steps help reduce friction from initial application through underwriting and closing.</p>
+          <article class="rounded-2xl border border-slate-200 bg-white p-5 shadow-soft">
+            <h3 class="font-serif text-2xl text-navy-900">Efficient Approvals</h3>
+            <p class="mt-2 text-sm text-slate-600">Clear communication and organized review steps help reduce friction from initial application through underwriting and closing.</p>
           </article>
-          <article class="card">
-            <h3>Personalized Guidance</h3>
-            <p>Each borrower receives direct support to navigate terms, lender expectations, and timing targets with confidence.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="section types">
-      <div class="container">
-        <h2 class="section-title">Types of Yachts We Finance</h2>
-        <p class="section-subtitle">From premium cruising vessels to high-value long-range builds, Vantage Yacht Finance supports structured financing for buyers looking at new yacht loans, used yacht financing, and specialty acquisitions requiring careful lender alignment.</p>
-        <div class="type-grid">
-          <article class="card">
-            <h3>Motor Yachts</h3>
-            <p>Motor yacht acquisitions often require balancing term length with expected usage and operating costs. Structured yacht financing programs can support both owner-operated and professionally managed scenarios while keeping monthly obligations aligned with broader liquidity planning.</p>
-          </article>
-          <article class="card">
-            <h3>Sailing Yachts</h3>
-            <p>Sailing yacht transactions may include imported builds, customized equipment, and survey-specific underwriting details. Vantage helps identify lenders comfortable with these variables so buyers can secure practical terms without unnecessary delays.</p>
-          </article>
-          <article class="card">
-            <h3>Catamarans</h3>
-            <p>Catamarans, particularly in charter-adjacent or coastal cruising use cases, can require careful review of valuation and insurance documentation. Competitive luxury yacht financing programs can still be achieved when the application package is structured correctly from day one.</p>
-          </article>
-          <article class="card">
-            <h3>Superyachts</h3>
-            <p>Superyacht financing typically involves elevated documentation standards, complex ownership entities, and nuanced lender policy differences. Vantage works through appropriate channels in the marine market to match large-ticket transactions with lenders experienced in superyacht financing structures.</p>
-          </article>
-          <article class="card">
-            <h3>Used and New Models</h3>
-            <p>Both late-model inventory and legacy vessels can be financed, but terms often shift based on condition, age, and survey outcomes. Whether pursuing a factory-order build or a brokerage acquisition, buyers benefit from direct access to boat financing for yachts through a broad lender ecosystem.</p>
-          </article>
-        </div>
-        <div class="center-cta">
-          <a class="btn btn-dark" href="https://vantagerecreationalfinance.com/Apply">Explore Yacht Financing Programs</a>
-        </div>
-      </div>
-    </section>
-
-    <section class="section loan-options" id="loan-options">
-      <div class="container">
-        <h2 class="section-title">Yacht Financing Options Designed Around Ownership Goals</h2>
-        <p class="section-subtitle">No single loan structure works for every purchase. Vantage Yacht Finance evaluates intended use, asset profile, and borrower preferences to align each client with practical yacht mortgage options through Vantage Recreational Finance's lender relationships.</p>
-        <div class="option-grid">
-          <article class="card">
-            <h3>Fixed vs Variable Yacht Loans</h3>
-            <p>Some buyers prioritize payment consistency, while others may prefer a variable structure based on current market expectations. A fixed structure can support predictable long-term planning, and variable options may provide flexibility in specific rate environments. The right choice depends on risk tolerance, hold period, and cash-flow strategy.</p>
-          </article>
-          <article class="card">
-            <h3>Long-Term Structured Loans</h3>
-            <p>Longer amortization can reduce monthly carrying cost and preserve liquidity for crew, maintenance, and portfolio priorities. For many high-income borrowers, this is less about maximizing leverage and more about keeping capital available for business and investment decisions while still securing quality yacht loan rates.</p>
-          </article>
-          <article class="card">
-            <h3>Yacht Refinancing</h3>
-            <p>Yacht refinancing can be useful when market conditions change, when payment strategy needs to be reset, or when ownership objectives evolve. Refinancing may improve term alignment, payment profile, or overall flexibility depending on vessel value and current lender policy.</p>
-          </article>
-          <article class="card">
-            <h3>Cash-Out Refinancing</h3>
-            <p>In qualifying situations, cash-out refinancing can allow owners to unlock equity for upgrades, portfolio planning, or broader liquidity management. Programs are heavily lender-dependent, so clear documentation and vessel valuation accuracy are essential to setting realistic expectations.</p>
-          </article>
-          <article class="card">
-            <h3>LLC and Trust Ownership Considerations</h3>
-            <p>Many clients purchase through an LLC or trust for privacy, succession, or asset management reasons. Financing in these structures is possible but requires accurate beneficial ownership documentation, tax and legal coordination, and lender-specific review paths. Vantage helps organize those steps so transactions move efficiently.</p>
-          </article>
-          <article class="card">
-            <h3>Program Matching Through a Broker Model</h3>
-            <p>Because Vantage Yacht Finance is a marine finance specialist operating through third-party lenders, borrowers are not limited to one institution's criteria. This model supports better matching between borrower profile and program design, especially when purchase details or ownership structures fall outside typical retail lending templates.</p>
+          <article class="rounded-2xl border border-slate-200 bg-white p-5 shadow-soft">
+            <h3 class="font-serif text-2xl text-navy-900">Personalized Guidance</h3>
+            <p class="mt-2 text-sm text-slate-600">Each borrower receives direct support to navigate terms, lender expectations, and timing targets with confidence.</p>
           </article>
         </div>
       </div>
     </section>
 
-    <section class="section rates">
-      <div class="container">
-        <h2 class="section-title">Yacht Loan Rates and Terms: What Drives the Structure</h2>
-        <p class="section-subtitle">Yacht loan rates are shaped by underwriting quality, collateral profile, and lender appetite at the time of application. Vantage prioritizes transparent guidance so clients understand what can be optimized and what is driven by market realities.</p>
-        <div class="rates-grid">
-          <article class="card">
-            <h3>Credit Profile and Financial Strength</h3>
-            <p>Higher credit quality, strong liquidity, and stable income streams generally improve lender confidence. Detailed personal or business financials can materially influence available programs, especially for large balances or more complex ownership entities.</p>
+    <section class="bg-white py-14 sm:py-16">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <h2 class="font-serif text-3xl leading-tight text-navy-900 sm:text-4xl">Types of Yachts We Finance</h2>
+        <p class="mt-3 max-w-5xl text-slate-600">From premium cruising vessels to high-value long-range builds, Vantage Yacht Finance supports structured financing for buyers looking at new yacht loans, used yacht financing, and specialty acquisitions requiring careful lender alignment.</p>
+        <div class="mt-6 grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-5">
+          <article class="rounded-2xl border border-slate-200 bg-white p-5 shadow-soft">
+            <h3 class="font-serif text-2xl text-navy-900">Motor Yachts</h3>
+            <p class="mt-2 text-sm text-slate-600">Motor yacht acquisitions often require balancing term length with expected usage and operating costs. Structured yacht financing programs can support both owner-operated and professionally managed scenarios while keeping monthly obligations aligned with broader liquidity planning.</p>
           </article>
-          <article class="card">
-            <h3>Down Payment Expectations</h3>
-            <p>Down payment levels vary by vessel, borrower profile, and lender policy. Larger equity contributions can support stronger terms and lower financed balances, while lower-down structures may require tighter documentation and pricing adjustments.</p>
+          <article class="rounded-2xl border border-slate-200 bg-white p-5 shadow-soft">
+            <h3 class="font-serif text-2xl text-navy-900">Sailing Yachts</h3>
+            <p class="mt-2 text-sm text-slate-600">Sailing yacht transactions may include imported builds, customized equipment, and survey-specific underwriting details. Vantage helps identify lenders comfortable with these variables so buyers can secure practical terms without unnecessary delays.</p>
           </article>
-          <article class="card">
-            <h3>Vessel Age, Condition, and Survey</h3>
-            <p>Older vessels may face shorter terms, modified lender options, or additional inspection requirements. A current marine survey, accurate valuation, and complete maintenance records help reduce uncertainty in underwriting.</p>
+          <article class="rounded-2xl border border-slate-200 bg-white p-5 shadow-soft">
+            <h3 class="font-serif text-2xl text-navy-900">Catamarans</h3>
+            <p class="mt-2 text-sm text-slate-600">Catamarans, particularly in charter-adjacent or coastal cruising use cases, can require careful review of valuation and insurance documentation. Competitive luxury yacht financing programs can still be achieved when the application package is structured correctly from day one.</p>
           </article>
-          <article class="card">
-            <h3>Documentation and Use Case</h3>
-            <p>Title history, registration details, insurance quality, and intended usage all matter. Primary personal use, business use, or mixed scenarios can each affect lender eligibility standards and final term structure.</p>
+          <article class="rounded-2xl border border-slate-200 bg-white p-5 shadow-soft">
+            <h3 class="font-serif text-2xl text-navy-900">Superyachts</h3>
+            <p class="mt-2 text-sm text-slate-600">Superyacht financing typically involves elevated documentation standards, complex ownership entities, and nuanced lender policy differences. Vantage works through appropriate channels in the marine market to match large-ticket transactions with lenders experienced in superyacht financing structures.</p>
+          </article>
+          <article class="rounded-2xl border border-slate-200 bg-white p-5 shadow-soft">
+            <h3 class="font-serif text-2xl text-navy-900">Used and New Models</h3>
+            <p class="mt-2 text-sm text-slate-600">Both late-model inventory and legacy vessels can be financed, but terms often shift based on condition, age, and survey outcomes. Whether pursuing a factory-order build or a brokerage acquisition, buyers benefit from direct access to boat financing for yachts through a broad lender ecosystem.</p>
+          </article>
+        </div>
+        <div class="mt-6">
+          <a href="https://vantagerecreationalfinance.com/Apply" class="inline-flex items-center justify-center rounded-full bg-navy-850 px-6 py-3 text-xs font-bold uppercase tracking-[0.12em] text-white shadow-soft transition hover:-translate-y-0.5">Explore Yacht Financing Programs</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="loan-options" class="bg-white py-14 sm:py-16">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <h2 class="font-serif text-3xl leading-tight text-navy-900 sm:text-4xl">Yacht Financing Options Designed Around Ownership Goals</h2>
+        <p class="mt-3 max-w-5xl text-slate-600">No single loan structure works for every purchase. Vantage Yacht Finance evaluates intended use, asset profile, and borrower preferences to align each client with practical yacht mortgage options through Vantage Recreational Finance's lender relationships.</p>
+        <div class="mt-6 grid grid-cols-1 gap-4 md:grid-cols-2">
+          <article class="rounded-2xl border border-slate-200 bg-white p-5 shadow-soft">
+            <h3 class="font-serif text-2xl text-navy-900">Fixed vs Variable Yacht Loans</h3>
+            <p class="mt-2 text-slate-600">Some buyers prioritize payment consistency, while others may prefer a variable structure based on current market expectations. A fixed structure can support predictable long-term planning, and variable options may provide flexibility in specific rate environments. The right choice depends on risk tolerance, hold period, and cash-flow strategy.</p>
+          </article>
+          <article class="rounded-2xl border border-slate-200 bg-white p-5 shadow-soft">
+            <h3 class="font-serif text-2xl text-navy-900">Long-Term Structured Loans</h3>
+            <p class="mt-2 text-slate-600">Longer amortization can reduce monthly carrying cost and preserve liquidity for crew, maintenance, and portfolio priorities. For many high-income borrowers, this is less about maximizing leverage and more about keeping capital available for business and investment decisions while still securing quality yacht loan rates.</p>
+          </article>
+          <article class="rounded-2xl border border-slate-200 bg-white p-5 shadow-soft">
+            <h3 class="font-serif text-2xl text-navy-900">Yacht Refinancing</h3>
+            <p class="mt-2 text-slate-600">Yacht refinancing can be useful when market conditions change, when payment strategy needs to be reset, or when ownership objectives evolve. Refinancing may improve term alignment, payment profile, or overall flexibility depending on vessel value and current lender policy.</p>
+          </article>
+          <article class="rounded-2xl border border-slate-200 bg-white p-5 shadow-soft">
+            <h3 class="font-serif text-2xl text-navy-900">Cash-Out Refinancing</h3>
+            <p class="mt-2 text-slate-600">In qualifying situations, cash-out refinancing can allow owners to unlock equity for upgrades, portfolio planning, or broader liquidity management. Programs are heavily lender-dependent, so clear documentation and vessel valuation accuracy are essential to setting realistic expectations.</p>
+          </article>
+          <article class="rounded-2xl border border-slate-200 bg-white p-5 shadow-soft">
+            <h3 class="font-serif text-2xl text-navy-900">LLC and Trust Ownership Considerations</h3>
+            <p class="mt-2 text-slate-600">Many clients purchase through an LLC or trust for privacy, succession, or asset management reasons. Financing in these structures is possible but requires accurate beneficial ownership documentation, tax and legal coordination, and lender-specific review paths. Vantage helps organize those steps so transactions move efficiently.</p>
+          </article>
+          <article class="rounded-2xl border border-slate-200 bg-white p-5 shadow-soft">
+            <h3 class="font-serif text-2xl text-navy-900">Program Matching Through a Broker Model</h3>
+            <p class="mt-2 text-slate-600">Because Vantage Yacht Finance is a marine finance specialist operating through third-party lenders, borrowers are not limited to one institution's criteria. This model supports better matching between borrower profile and program design, especially when purchase details or ownership structures fall outside typical retail lending templates.</p>
           </article>
         </div>
       </div>
     </section>
 
-    <section class="section markets">
-      <div class="container">
-        <h2 class="section-title">U.S. Yacht Financing Markets</h2>
-        <p class="section-subtitle">Regional activity patterns influence purchase timing, survey availability, and lender pacing. Vantage Yacht Finance supports clients nationwide, including major coastal hubs where transaction volume and vessel variety require responsive execution.</p>
-        <div class="market-grid">
-          <article class="card">
-            <h3>Florida Yacht Financing</h3>
-            <p>Florida remains one of the most active yacht markets in the country, with strong brokerage inventory and year-round boating demand. Financing in this region often moves quickly, so pre-qualification and complete documents are critical for buyers competing on desirable listings.</p>
+    <section class="bg-gradient-to-b from-slate-50 to-slate-100 py-14 sm:py-16">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <h2 class="font-serif text-3xl leading-tight text-navy-900 sm:text-4xl">Yacht Loan Rates and Terms: What Drives the Structure</h2>
+        <p class="mt-3 max-w-5xl text-slate-600">Yacht loan rates are shaped by underwriting quality, collateral profile, and lender appetite at the time of application. Vantage prioritizes transparent guidance so clients understand what can be optimized and what is driven by market realities.</p>
+        <div class="mt-6 grid grid-cols-1 gap-4 md:grid-cols-2">
+          <article class="rounded-2xl border border-slate-200 bg-white p-5 shadow-soft">
+            <h3 class="font-serif text-2xl text-navy-900">Credit Profile and Financial Strength</h3>
+            <p class="mt-2 text-slate-600">Higher credit quality, strong liquidity, and stable income streams generally improve lender confidence. Detailed personal or business financials can materially influence available programs, especially for large balances or more complex ownership entities.</p>
           </article>
-          <article class="card">
-            <h3>California Coastal Yacht Loans</h3>
-            <p>California buyers frequently evaluate a broad mix of coastal cruisers, performance vessels, and larger luxury configurations. Lender matching is especially important when timelines are tight and ownership structures involve business entities or trusts.</p>
+          <article class="rounded-2xl border border-slate-200 bg-white p-5 shadow-soft">
+            <h3 class="font-serif text-2xl text-navy-900">Down Payment Expectations</h3>
+            <p class="mt-2 text-slate-600">Down payment levels vary by vessel, borrower profile, and lender policy. Larger equity contributions can support stronger terms and lower financed balances, while lower-down structures may require tighter documentation and pricing adjustments.</p>
           </article>
-          <article class="card">
-            <h3>Texas Gulf Yacht Financing</h3>
-            <p>Texas Gulf buyers often prioritize utility, durability, and operating efficiency across varied use patterns. Programs can be structured around both personal recreation and business ownership considerations, depending on borrower profile and lender policy.</p>
+          <article class="rounded-2xl border border-slate-200 bg-white p-5 shadow-soft">
+            <h3 class="font-serif text-2xl text-navy-900">Vessel Age, Condition, and Survey</h3>
+            <p class="mt-2 text-slate-600">Older vessels may face shorter terms, modified lender options, or additional inspection requirements. A current marine survey, accurate valuation, and complete maintenance records help reduce uncertainty in underwriting.</p>
           </article>
-          <article class="card">
-            <h3>New York and Northeast Yacht Markets</h3>
-            <p>Northeast buyers commonly navigate seasonal timing, transport logistics, and storage considerations in addition to financing. A well-planned approval process helps maintain closing momentum during compressed transactional windows.</p>
-          </article>
-          <article class="card">
-            <h3>Broader U.S. Coastal Regions</h3>
-            <p>From the Pacific Northwest to the Carolinas and Mid-Atlantic corridors, clients benefit from a marine lending platform that can respond to local conditions while maintaining consistent underwriting quality. Nationwide access remains a key advantage when vessel location and borrower residence do not align perfectly.</p>
+          <article class="rounded-2xl border border-slate-200 bg-white p-5 shadow-soft">
+            <h3 class="font-serif text-2xl text-navy-900">Documentation and Use Case</h3>
+            <p class="mt-2 text-slate-600">Title history, registration details, insurance quality, and intended usage all matter. Primary personal use, business use, or mixed scenarios can each affect lender eligibility standards and final term structure.</p>
           </article>
         </div>
       </div>
     </section>
 
-    <section class="section process" id="process">
-      <div class="container">
-        <h2 class="section-title">A Clear Four-Step Process</h2>
-        <p class="section-subtitle">The goal is straightforward: simplify yacht financing while maintaining the structure expected in high-value marine transactions.</p>
-        <div class="process-grid">
-          <article class="step">
-            <p class="step-number">Step 1</p>
-            <h3>Submit Application</h3>
-            <p>Complete the secure application through Vantage Recreational Finance so the team can review core borrower and transaction details efficiently.</p>
+    <section class="bg-white py-14 sm:py-16">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <h2 class="font-serif text-3xl leading-tight text-navy-900 sm:text-4xl">U.S. Yacht Financing Markets</h2>
+        <p class="mt-3 max-w-5xl text-slate-600">Regional activity patterns influence purchase timing, survey availability, and lender pacing. Vantage Yacht Finance supports clients nationwide, including major coastal hubs where transaction volume and vessel variety require responsive execution.</p>
+        <div class="mt-6 grid grid-cols-1 gap-4 md:grid-cols-2">
+          <article class="rounded-2xl border border-slate-200 bg-white p-5 shadow-soft">
+            <h3 class="font-serif text-2xl text-navy-900">Florida Yacht Financing</h3>
+            <p class="mt-2 text-slate-600">Florida remains one of the most active yacht markets in the country, with strong brokerage inventory and year-round boating demand. Financing in this region often moves quickly, so pre-qualification and complete documents are critical for buyers competing on desirable listings.</p>
           </article>
-          <article class="step">
-            <p class="step-number">Step 2</p>
-            <h3>Review and Match With Lending Programs</h3>
-            <p>Your profile is evaluated against the nationwide lender network to identify practical program paths based on vessel type, ownership structure, and timing.</p>
+          <article class="rounded-2xl border border-slate-200 bg-white p-5 shadow-soft">
+            <h3 class="font-serif text-2xl text-navy-900">California Coastal Yacht Loans</h3>
+            <p class="mt-2 text-slate-600">California buyers frequently evaluate a broad mix of coastal cruisers, performance vessels, and larger luxury configurations. Lender matching is especially important when timelines are tight and ownership structures involve business entities or trusts.</p>
           </article>
-          <article class="step">
-            <p class="step-number">Step 3</p>
-            <h3>Approval and Documentation</h3>
-            <p>Conditional approval and underwriting documentation are coordinated in a structured sequence so important requirements are addressed early.</p>
+          <article class="rounded-2xl border border-slate-200 bg-white p-5 shadow-soft">
+            <h3 class="font-serif text-2xl text-navy-900">Texas Gulf Yacht Financing</h3>
+            <p class="mt-2 text-slate-600">Texas Gulf buyers often prioritize utility, durability, and operating efficiency across varied use patterns. Programs can be structured around both personal recreation and business ownership considerations, depending on borrower profile and lender policy.</p>
           </article>
-          <article class="step">
-            <p class="step-number">Step 4</p>
-            <h3>Closing and Funding</h3>
-            <p>Final documentation, lender signoff, and disbursement are managed to support a smooth handoff from financing approval to ownership transfer.</p>
+          <article class="rounded-2xl border border-slate-200 bg-white p-5 shadow-soft">
+            <h3 class="font-serif text-2xl text-navy-900">New York and Northeast Yacht Markets</h3>
+            <p class="mt-2 text-slate-600">Northeast buyers commonly navigate seasonal timing, transport logistics, and storage considerations in addition to financing. A well-planned approval process helps maintain closing momentum during compressed transactional windows.</p>
+          </article>
+          <article class="rounded-2xl border border-slate-200 bg-white p-5 shadow-soft md:col-span-2">
+            <h3 class="font-serif text-2xl text-navy-900">Broader U.S. Coastal Regions</h3>
+            <p class="mt-2 text-slate-600">From the Pacific Northwest to the Carolinas and Mid-Atlantic corridors, clients benefit from a marine lending platform that can respond to local conditions while maintaining consistent underwriting quality. Nationwide access remains a key advantage when vessel location and borrower residence do not align perfectly.</p>
           </article>
         </div>
       </div>
     </section>
 
-    <section class="section faq" id="faq">
-      <div class="container">
-        <h2 class="section-title">Yacht Financing FAQ</h2>
-        <p class="section-subtitle">These answers address common planning questions from clients evaluating luxury yacht financing, superyacht financing, and long-term ownership strategies.</p>
-
-        <details>
-          <summary>1. Is Vantage Yacht Finance a direct lender?</summary>
-          <p>No. Vantage Yacht Finance is powered by Vantage Recreational Finance and operates through a nationwide network of third-party marine lending institutions. This broker model helps match borrowers to suitable programs instead of limiting clients to one bank's guidelines.</p>
-        </details>
-        <details>
-          <summary>2. What purchase range can be financed?</summary>
-          <p>Many programs support yacht purchases starting around $150,000 and extending to $5M+ for qualified borrowers. Program availability depends on vessel type, borrower strength, and current lender appetite at the time of underwriting.</p>
-        </details>
-        <details>
-          <summary>3. Can I finance both new and pre-owned vessels?</summary>
-          <p>Yes. New yacht loans and used yacht financing are both available through participating lenders. Vessel age, condition, and survey quality can influence term length and pricing, so documentation quality matters from the start.</p>
-        </details>
-        <details>
-          <summary>4. How are yacht loan rates determined?</summary>
-          <p>Yacht loan rates are influenced by credit quality, down payment size, vessel profile, loan amount, and broader market conditions. Because lenders price risk differently, comparing structured options through a marine specialist can be beneficial.</p>
-        </details>
-        <details>
-          <summary>5. Do lenders require a marine survey?</summary>
-          <p>In many cases, yes. Surveys are commonly required for pre-owned vessels and can also be requested on specific new transactions. Survey results help lenders validate condition and collateral value before final approval.</p>
-        </details>
-        <details>
-          <summary>6. What down payment should I expect?</summary>
-          <p>Expectations vary by lender and transaction profile. Some clients may qualify with lower down payment levels, while others may receive stronger program terms by contributing more equity upfront.</p>
-        </details>
-        <details>
-          <summary>7. Are yacht mortgage options available for LLC or trust ownership?</summary>
-          <p>Yes, many lenders can finance vessels titled in LLCs or trusts when ownership documentation and beneficial interest disclosures are complete. Entity financing can require additional review, which should be planned early.</p>
-        </details>
-        <details>
-          <summary>8. Is yacht refinancing available after purchase?</summary>
-          <p>Yes. Yacht refinancing options may be available to improve structure, adjust payment strategy, or respond to market shifts. Eligibility depends on current vessel value, existing loan terms, and lender requirements.</p>
-        </details>
-        <details>
-          <summary>9. Can I access cash-out refinancing on a yacht?</summary>
-          <p>Cash-out programs may be possible for qualified borrowers when loan-to-value and underwriting standards are met. Each case is reviewed individually, and realistic expectations are established based on collateral and lender policy.</p>
-        </details>
-        <details>
-          <summary>10. How quickly can a yacht loan close?</summary>
-          <p>Timeline depends on application completeness, survey scheduling, vessel documentation, and lender processing speed. Well-prepared files can move faster, especially when buyers respond promptly to underwriting requests.</p>
-        </details>
-        <details>
-          <summary>11. Which areas does Vantage Yacht Finance serve?</summary>
-          <p>Vantage supports borrowers across the United States, including Florida, California, Texas, New York, and other major U.S. coastal regions. Nationwide lender access helps align financing solutions regardless of vessel location.</p>
-        </details>
-        <details>
-          <summary>12. Why work with marine lending specialists instead of a generic lender?</summary>
-          <p>Marine lending specialists understand vessel collateral, survey standards, registration pathways, and transaction sequencing unique to yacht purchases. That experience can reduce friction and improve confidence throughout the financing process.</p>
-        </details>
+    <section id="process" class="bg-navy-900 py-14 text-white sm:py-16">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <h2 class="font-serif text-3xl leading-tight sm:text-4xl">A Clear Four-Step Process</h2>
+        <p class="mt-3 max-w-4xl text-slate-200">The goal is straightforward: simplify yacht financing while maintaining the structure expected in high-value marine transactions.</p>
+        <div class="mt-6 grid grid-cols-1 gap-4 md:grid-cols-2">
+          <article class="rounded-2xl border border-gold-500/35 bg-white/10 p-5">
+            <p class="text-xs font-bold uppercase tracking-[0.12em] text-gold-300">Step 1</p>
+            <h3 class="mt-2 font-serif text-2xl text-white">Submit Application</h3>
+            <p class="mt-2 text-slate-200">Complete the secure application through Vantage Recreational Finance so the team can review core borrower and transaction details efficiently.</p>
+          </article>
+          <article class="rounded-2xl border border-gold-500/35 bg-white/10 p-5">
+            <p class="text-xs font-bold uppercase tracking-[0.12em] text-gold-300">Step 2</p>
+            <h3 class="mt-2 font-serif text-2xl text-white">Review and Match With Lending Programs</h3>
+            <p class="mt-2 text-slate-200">Your profile is evaluated against the nationwide lender network to identify practical program paths based on vessel type, ownership structure, and timing.</p>
+          </article>
+          <article class="rounded-2xl border border-gold-500/35 bg-white/10 p-5">
+            <p class="text-xs font-bold uppercase tracking-[0.12em] text-gold-300">Step 3</p>
+            <h3 class="mt-2 font-serif text-2xl text-white">Approval and Documentation</h3>
+            <p class="mt-2 text-slate-200">Conditional approval and underwriting documentation are coordinated in a structured sequence so important requirements are addressed early.</p>
+          </article>
+          <article class="rounded-2xl border border-gold-500/35 bg-white/10 p-5">
+            <p class="text-xs font-bold uppercase tracking-[0.12em] text-gold-300">Step 4</p>
+            <h3 class="mt-2 font-serif text-2xl text-white">Closing and Funding</h3>
+            <p class="mt-2 text-slate-200">Final documentation, lender signoff, and disbursement are managed to support a smooth handoff from financing approval to ownership transfer.</p>
+          </article>
+        </div>
       </div>
     </section>
 
-    <section class="final-cta">
-      <div class="container">
-        <h2>Secure Your Yacht Financing With Confidence</h2>
-        <p>Apply through Vantage Recreational Finance's nationwide marine lending network and move forward with a financing strategy built for serious yacht ownership.</p>
-        <a class="btn btn-primary" href="https://vantagerecreationalfinance.com/Apply">Apply for Yacht Financing</a>
+    <section id="faq" class="bg-white py-14 sm:py-16">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <h2 class="font-serif text-3xl leading-tight text-navy-900 sm:text-4xl">Yacht Financing FAQ</h2>
+        <p class="mt-3 max-w-5xl text-slate-600">These answers address common planning questions from clients evaluating luxury yacht financing, superyacht financing, and long-term ownership strategies.</p>
+
+        <div class="mt-6 space-y-3">
+          <details class="group rounded-xl border border-slate-200 bg-slate-50 px-4 py-4 open:bg-white">
+            <summary class="flex cursor-pointer list-none items-start justify-between gap-4 font-semibold text-navy-900">
+              <span>1. Is Vantage Yacht Finance a direct lender?</span>
+              <span class="mt-0.5 text-lg text-navy-700 transition group-open:rotate-45">+</span>
+            </summary>
+            <p class="mt-3 text-slate-600">No. Vantage Yacht Finance is powered by Vantage Recreational Finance and operates through a nationwide network of third-party marine lending institutions. This broker model helps match borrowers to suitable programs instead of limiting clients to one bank's guidelines.</p>
+          </details>
+
+          <details class="group rounded-xl border border-slate-200 bg-slate-50 px-4 py-4 open:bg-white">
+            <summary class="flex cursor-pointer list-none items-start justify-between gap-4 font-semibold text-navy-900">
+              <span>2. What purchase range can be financed?</span>
+              <span class="mt-0.5 text-lg text-navy-700 transition group-open:rotate-45">+</span>
+            </summary>
+            <p class="mt-3 text-slate-600">Many programs support yacht purchases starting around $150,000 and extending to $5M+ for qualified borrowers. Program availability depends on vessel type, borrower strength, and current lender appetite at the time of underwriting.</p>
+          </details>
+
+          <details class="group rounded-xl border border-slate-200 bg-slate-50 px-4 py-4 open:bg-white">
+            <summary class="flex cursor-pointer list-none items-start justify-between gap-4 font-semibold text-navy-900">
+              <span>3. Can I finance both new and pre-owned vessels?</span>
+              <span class="mt-0.5 text-lg text-navy-700 transition group-open:rotate-45">+</span>
+            </summary>
+            <p class="mt-3 text-slate-600">Yes. New yacht loans and used yacht financing are both available through participating lenders. Vessel age, condition, and survey quality can influence term length and pricing, so documentation quality matters from the start.</p>
+          </details>
+
+          <details class="group rounded-xl border border-slate-200 bg-slate-50 px-4 py-4 open:bg-white">
+            <summary class="flex cursor-pointer list-none items-start justify-between gap-4 font-semibold text-navy-900">
+              <span>4. How are yacht loan rates determined?</span>
+              <span class="mt-0.5 text-lg text-navy-700 transition group-open:rotate-45">+</span>
+            </summary>
+            <p class="mt-3 text-slate-600">Yacht loan rates are influenced by credit quality, down payment size, vessel profile, loan amount, and broader market conditions. Because lenders price risk differently, comparing structured options through a marine specialist can be beneficial.</p>
+          </details>
+
+          <details class="group rounded-xl border border-slate-200 bg-slate-50 px-4 py-4 open:bg-white">
+            <summary class="flex cursor-pointer list-none items-start justify-between gap-4 font-semibold text-navy-900">
+              <span>5. Do lenders require a marine survey?</span>
+              <span class="mt-0.5 text-lg text-navy-700 transition group-open:rotate-45">+</span>
+            </summary>
+            <p class="mt-3 text-slate-600">In many cases, yes. Surveys are commonly required for pre-owned vessels and can also be requested on specific new transactions. Survey results help lenders validate condition and collateral value before final approval.</p>
+          </details>
+
+          <details class="group rounded-xl border border-slate-200 bg-slate-50 px-4 py-4 open:bg-white">
+            <summary class="flex cursor-pointer list-none items-start justify-between gap-4 font-semibold text-navy-900">
+              <span>6. What down payment should I expect?</span>
+              <span class="mt-0.5 text-lg text-navy-700 transition group-open:rotate-45">+</span>
+            </summary>
+            <p class="mt-3 text-slate-600">Expectations vary by lender and transaction profile. Some clients may qualify with lower down payment levels, while others may receive stronger program terms by contributing more equity upfront.</p>
+          </details>
+
+          <details class="group rounded-xl border border-slate-200 bg-slate-50 px-4 py-4 open:bg-white">
+            <summary class="flex cursor-pointer list-none items-start justify-between gap-4 font-semibold text-navy-900">
+              <span>7. Are yacht mortgage options available for LLC or trust ownership?</span>
+              <span class="mt-0.5 text-lg text-navy-700 transition group-open:rotate-45">+</span>
+            </summary>
+            <p class="mt-3 text-slate-600">Yes, many lenders can finance vessels titled in LLCs or trusts when ownership documentation and beneficial interest disclosures are complete. Entity financing can require additional review, which should be planned early.</p>
+          </details>
+
+          <details class="group rounded-xl border border-slate-200 bg-slate-50 px-4 py-4 open:bg-white">
+            <summary class="flex cursor-pointer list-none items-start justify-between gap-4 font-semibold text-navy-900">
+              <span>8. Is yacht refinancing available after purchase?</span>
+              <span class="mt-0.5 text-lg text-navy-700 transition group-open:rotate-45">+</span>
+            </summary>
+            <p class="mt-3 text-slate-600">Yes. Yacht refinancing options may be available to improve structure, adjust payment strategy, or respond to market shifts. Eligibility depends on current vessel value, existing loan terms, and lender requirements.</p>
+          </details>
+
+          <details class="group rounded-xl border border-slate-200 bg-slate-50 px-4 py-4 open:bg-white">
+            <summary class="flex cursor-pointer list-none items-start justify-between gap-4 font-semibold text-navy-900">
+              <span>9. Can I access cash-out refinancing on a yacht?</span>
+              <span class="mt-0.5 text-lg text-navy-700 transition group-open:rotate-45">+</span>
+            </summary>
+            <p class="mt-3 text-slate-600">Cash-out programs may be possible for qualified borrowers when loan-to-value and underwriting standards are met. Each case is reviewed individually, and realistic expectations are established based on collateral and lender policy.</p>
+          </details>
+
+          <details class="group rounded-xl border border-slate-200 bg-slate-50 px-4 py-4 open:bg-white">
+            <summary class="flex cursor-pointer list-none items-start justify-between gap-4 font-semibold text-navy-900">
+              <span>10. How quickly can a yacht loan close?</span>
+              <span class="mt-0.5 text-lg text-navy-700 transition group-open:rotate-45">+</span>
+            </summary>
+            <p class="mt-3 text-slate-600">Timeline depends on application completeness, survey scheduling, vessel documentation, and lender processing speed. Well-prepared files can move faster, especially when buyers respond promptly to underwriting requests.</p>
+          </details>
+
+          <details class="group rounded-xl border border-slate-200 bg-slate-50 px-4 py-4 open:bg-white">
+            <summary class="flex cursor-pointer list-none items-start justify-between gap-4 font-semibold text-navy-900">
+              <span>11. Which areas does Vantage Yacht Finance serve?</span>
+              <span class="mt-0.5 text-lg text-navy-700 transition group-open:rotate-45">+</span>
+            </summary>
+            <p class="mt-3 text-slate-600">Vantage supports borrowers across the United States, including Florida, California, Texas, New York, and other major U.S. coastal regions. Nationwide lender access helps align financing solutions regardless of vessel location.</p>
+          </details>
+
+          <details class="group rounded-xl border border-slate-200 bg-slate-50 px-4 py-4 open:bg-white">
+            <summary class="flex cursor-pointer list-none items-start justify-between gap-4 font-semibold text-navy-900">
+              <span>12. Why work with marine lending specialists instead of a generic lender?</span>
+              <span class="mt-0.5 text-lg text-navy-700 transition group-open:rotate-45">+</span>
+            </summary>
+            <p class="mt-3 text-slate-600">Marine lending specialists understand vessel collateral, survey standards, registration pathways, and transaction sequencing unique to yacht purchases. That experience can reduce friction and improve confidence throughout the financing process.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="border-y border-gold-500/30 bg-gradient-to-br from-[#061326] to-[#0d2848] py-16 text-center text-white">
+      <div class="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+        <h2 class="font-serif text-3xl leading-tight sm:text-5xl">Secure Your Yacht Financing With Confidence</h2>
+        <p class="mx-auto mt-4 max-w-3xl text-slate-200">Apply through Vantage Recreational Finance's nationwide marine lending network and move forward with a financing strategy built for serious yacht ownership.</p>
+        <a href="https://vantagerecreationalfinance.com/Apply" class="mt-7 inline-flex items-center justify-center rounded-full bg-gradient-to-r from-gold-300 to-gold-500 px-7 py-3 text-xs font-bold uppercase tracking-[0.12em] text-[#2b1c08] shadow-strong transition hover:-translate-y-0.5">Apply for Yacht Financing</a>
       </div>
     </section>
   </main>
 
-  <footer class="site-footer">
-    <div class="container">
-      <p class="footer-brand">Vantage Yacht Finance</p>
-      <p class="footer-sub">Powered by Vantage Recreational Finance</p>
-      <p class="disclaimer">Financing is arranged through third-party lending institutions. Approval, terms, and funding are subject to lender underwriting criteria, borrower qualifications, collateral review, and applicable federal and state regulations.</p>
-      <p class="disclaimer">All application and financing actions should be completed through the official Vantage Recreational Finance application portal.</p>
+  <footer class="bg-[#040c18] py-8 text-sm text-slate-300">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <p class="font-semibold text-white">Vantage Yacht Finance</p>
+      <p class="mt-1 text-gold-300">Powered by Vantage Recreational Finance</p>
+      <p class="mt-3 max-w-5xl text-slate-300">Financing is arranged through third-party lending institutions. Approval, terms, and funding are subject to lender underwriting criteria, borrower qualifications, collateral review, and applicable federal and state regulations.</p>
+      <p class="mt-2 max-w-5xl text-slate-300">All application and financing actions should be completed through the official Vantage Recreational Finance application portal.</p>
     </div>
   </footer>
 
